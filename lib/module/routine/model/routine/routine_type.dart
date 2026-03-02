@@ -1,2 +1,2 @@
 /// All routine types.
-enum RoutineType { scrapDrones }
+enum RoutineType { scrapDrones, refineScrap }

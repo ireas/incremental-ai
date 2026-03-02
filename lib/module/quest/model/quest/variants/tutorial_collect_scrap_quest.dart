@@ -14,6 +14,7 @@ import 'package:incremental_ai/module/routine/model/routine/routine_type.dart';
 import 'package:incremental_ai/module/supply/action/supply_state_actions.dart';
 import 'package:incremental_ai/module/supply/model/supply/base/supply_model.dart';
 import 'package:incremental_ai/module/supply/model/supply/supply_type.dart';
+import 'package:incremental_ai/module/upgrade/action/upgrade_meta_actions.dart';
 import 'package:incremental_ai/module/upgrade/action/upgrade_state_actions.dart';
 import 'package:incremental_ai/module/upgrade/model/upgrade/upgrade_type.dart';
 import 'package:logger/logger.dart';
@@ -34,9 +35,7 @@ class TutorialCollectScrapQuest extends QuestModel {
   @override
   void onActivation() {
     SupplyStateActions.instance.unlock(SupplyType.scrap);
-    SupplyStateActions.instance.unlock(SupplyType.mana);
     RoutineStateActions.instance.unlock(RoutineType.scrapDrones);
-    UpgradeStateActions.instance.unlock(UpgradeType.increaseScrapCapacity);
   }
 
   /// Trigger next quest.
@@ -48,8 +47,10 @@ class TutorialCollectScrapQuest extends QuestModel {
     // activate next quest
     GetIt.I<QuestRepository>().fetch(QuestType.tutorialTwo).activate();
 
-    // unlock uporade
-    UpgradeStateActions.instance.unlock(UpgradeType.increaseMultiScrapCapacity);
+    // unlock upgrades
+    UpgradeMetaActions.instance.unlock();
+    UpgradeStateActions.instance.unlock(UpgradeType.emergencyRepairs);
+    UpgradeStateActions.instance.unlock(UpgradeType.increaseScrapCapacity);
 
     // display notification
     NotificationActions.instance.addNotificationToQueue(
@@ -60,9 +61,6 @@ class TutorialCollectScrapQuest extends QuestModel {
     // display cutscene
     CutsceneModel cutscene = CutsceneModel(messages: ["AA", "BBB"], background: "before.png");
     CutsceneCreateAction.instance.create(cutscene);
-
-    CutsceneModel cutscene2 = CutsceneModel(messages: ["CCC", "DDD"], background: "after.png");
-    CutsceneCreateAction.instance.create(cutscene2);
   }
 
   /// Never fails.

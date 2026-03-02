@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:incremental_ai/engine/archetype/action/action_archetype.dart';
 import 'package:incremental_ai/module/supply/component/supply_amount_tuple.dart';
+import 'package:incremental_ai/module/supply/model/supply/base/supply_model.dart';
 import 'package:incremental_ai/module/supply/model/supply/supply_type.dart';
 import 'package:incremental_ai/module/supply/supply_repository.dart';
 
@@ -16,17 +17,23 @@ class SupplyAmountActions extends ActionArchetype {
 
   /// Checks whether the the player has sufficient supply.
   /// Target supply to check and minimum amount are part of input [tuple].
-  bool hasSufficient(SupplyAmountTuple tuple) {
-    return SupplyRepository.instance.fetch(tuple.type).amount >= tuple.amount;
+  bool hasSufficient(SupplyValueTuple tuple) {
+    return SupplyRepository.instance.fetch(tuple.type).amount >= tuple.value;
   }
 
   /// Adds amount of [tuple] to supply defined by type in [tuple].
-  void add(SupplyAmountTuple tuple) {
-    SupplyRepository.instance.fetch(tuple.type).amount += tuple.amount;
+  void add(SupplyValueTuple tuple) {
+    SupplyRepository.instance.fetch(tuple.type).amount += tuple.value;
   }
 
   /// Subtracts amount of [tuple] to supply defined by type in [tuple].
-  void subtract(SupplyAmountTuple tuple) {
-    SupplyRepository.instance.fetch(tuple.type).amount -= tuple.amount;
+  void subtract(SupplyValueTuple tuple) {
+    SupplyRepository.instance.fetch(tuple.type).amount -= tuple.value;
+  }
+
+  /// Returns true if target supply [type] is full.
+  bool isFull(SupplyType type) {
+    SupplyModel supply = SupplyRepository.instance.fetch(type);
+    return supply.amount == supply.capacity;
   }
 }

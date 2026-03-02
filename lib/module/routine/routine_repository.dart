@@ -5,7 +5,8 @@ import 'package:incremental_ai/engine/utility/has_validation.dart';
 import 'package:incremental_ai/module/routine/model/processor/processor_model.dart';
 import 'package:incremental_ai/module/routine/model/routine/base/routine_model.dart';
 import 'package:incremental_ai/module/routine/model/routine/routine_type.dart';
-import 'package:incremental_ai/module/routine/model/routine/variant/collect_scrap_routine.dart';
+import 'package:incremental_ai/module/routine/model/routine/variant/refine_scrap_routine.dart';
+import 'package:incremental_ai/module/routine/model/routine/variant/scrap_drones_routine.dart';
 
 /// Repository for Routine module.
 class RoutineRepository extends RepositoryArchetype with HasValidation, HasUpdate {
@@ -20,7 +21,8 @@ class RoutineRepository extends RepositoryArchetype with HasValidation, HasUpdat
 
   @override
   Future<void> initializeModels() async {
-    _models[RoutineType.scrapDrones] = CollectScrapRoutine();
+    _models[RoutineType.scrapDrones] = ScrapDronesRoutine();
+    _models[RoutineType.refineScrap] = RefineScrapRoutine();
   }
 
   @override

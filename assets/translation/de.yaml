@@ -1,10 +1,10 @@
 supply:
   scrap:
     name: "Schrott"
-    tooltip: "Schrott Tooltip"
-  mana:
-    name: "Mana"
-    tooltip: "Mana Tooltip"
+    tooltip: "Schrott sind rohe Materialien, die weiter aufgearbeitet werden müssen."
+  compound:
+    name: "Verbundsstoff"
+    tooltip: "Verbundsstoffe umfasst jegliche komplexeren Materialien, die zunächst zusammengestellt werden müssen."
 routine:
   processor:
     name: "Prozessor"
@@ -12,12 +12,15 @@ routine:
     scrapDrones:
       name: "Schrottdrohnen"
       tooltip: "Schicke Drohnen los um Schrott zu sammeln."
+    refineScrap:
+      name: "Veredelung"
+      tooltip: "Wandelt Schrott in Verbundsstoffe um."
 upgrade:
+  emergencyRepairs:
+    name: "Notfall Reparaturen"
+    tooltip: "Notfall Reparaturen"
   increaseScrapCapacity:
     name: "Schrott Kapazität"
-    tooltip: "Erhöht Schrott Kapazität"
-  increaseMultiScrapCapacity:
-    name: "Multu Schrott Kapazität"
     tooltip: "Erhöht Schrott Kapazität"
 quest:
   tutorialOne:

@@ -6,7 +6,7 @@ import 'package:incremental_ai/module/supply/component/supply_amount_tuple.dart'
 import 'package:incremental_ai/module/supply/model/supply/supply_type.dart';
 
 /// Initial routine that collects scrap supply in regular intervals.
-class CollectScrapRoutine extends RoutineModel {
+class ScrapDronesRoutine extends RoutineModel {
   /// Time in seconds that it takes to complete one routine interval.
   static const double _thresholdTime = 4;
 
@@ -17,7 +17,7 @@ class CollectScrapRoutine extends RoutineModel {
   double progress = 0;
 
   /// Constructor.
-  CollectScrapRoutine({super.type = RoutineType.scrapDrones, super.processingCost = 1});
+  ScrapDronesRoutine({super.type = RoutineType.scrapDrones, super.processingCost = 1});
 
   @override
   void update(double deltaTime) {
@@ -25,8 +25,7 @@ class CollectScrapRoutine extends RoutineModel {
       _currentTime += deltaTime;
       if (_currentTime >= _thresholdTime) {
         _currentTime -= _thresholdTime;
-        SupplyAmountActions.instance.add(SupplyAmountTuple(type: SupplyType.scrap, amount: 0.1 * level));
-        SupplyAmountActions.instance.add(SupplyAmountTuple(type: SupplyType.mana, amount: 0.05 * level));
+        SupplyAmountActions.instance.add(SupplyValueTuple(type: SupplyType.scrap, value: 0.1 * level));
       }
       progress = (_currentTime / _thresholdTime).clamp(0, 1);
     }
