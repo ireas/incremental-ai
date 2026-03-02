@@ -16,7 +16,15 @@ abstract class RoutineModel extends ChangeNotifier {
   RoutineState state = RoutineState.locked;
 
   /// Current activation level of routine, higher levels increase efficiency.
-  int level = 0;
+  int _level = 0;
+
+  int get level => _level;
+
+  set level(int value) {
+    _level = value;
+    onLevelChange();
+    notifyListeners();
+  }
 
   /// Constructor. Automatically constructs id from [type].
   RoutineModel({required this.type, required this.processingCost}) {
@@ -25,7 +33,8 @@ abstract class RoutineModel extends ChangeNotifier {
 
   /// Update method that progresses the routine result.
   /// The [deltaTime] parameter is the time in seconds since the last update call.
-  ///
-  /// Should call [notifyListeners] on value change.
-  void update(double deltaTime);
+  void update(double deltaTime) {}
+
+  /// Method is called o each level increase or decrease. Is called before listeners are notified.
+  void onLevelChange() {}
 }

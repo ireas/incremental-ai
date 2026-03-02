@@ -4,8 +4,8 @@ import 'package:incremental_ai/engine/utility/has_update.dart';
 import 'package:incremental_ai/engine/utility/has_validation.dart';
 import 'package:incremental_ai/module/supply/model/supply/base/supply_model.dart';
 import 'package:incremental_ai/module/supply/model/supply/supply_type.dart';
-import 'package:incremental_ai/module/supply/model/supply/variant/mana_supply_model.dart';
-import 'package:incremental_ai/module/supply/model/supply/variant/scrap_supply_model.dart';
+import 'package:incremental_ai/module/supply/model/supply/variant/compound_supply.dart';
+import 'package:incremental_ai/module/supply/model/supply/variant/scrap_supply.dart';
 
 /// Repository class for Supply module.
 class SupplyRepository extends RepositoryArchetype with HasValidation, HasUpdate {
@@ -17,8 +17,8 @@ class SupplyRepository extends RepositoryArchetype with HasValidation, HasUpdate
 
   @override
   Future<void> initializeModels() async {
-    _models[SupplyType.mana] = ManaSupplyModel();
-    _models[SupplyType.scrap] = ScrapSupplyModel();
+    _models[SupplyType.scrap] = ScrapSupply();
+    _models[SupplyType.compound] = CompoundSupply();
   }
 
   @override

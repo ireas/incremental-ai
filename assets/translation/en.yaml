@@ -1,10 +1,10 @@
 supply:
   scrap:
     name: "Scrap"
-    tooltip: "Scrap Tooltip"
-  mana:
-    name: "Mana"
-    tooltip: "Mana Tooltip"
+    tooltip: "Scrap are raw minerals that must be further processed to be usable."
+  compound:
+    name: "Compounds"
+    tooltip: "Compound materials are more complex materials that need to be assembled."
 routine:
   processor:
     name: "Processors"
@@ -12,12 +12,15 @@ routine:
     scrapDrones:
       name: "Scrapdrones"
       tooltip: "Send drones to collect scrap."
+    refineScrap:
+      name: "Refinement"
+      tooltip: "Refines Scrap into Compound."
 upgrade:
+  emergencyRepairs:
+    name: "Emergency Repairs"
+    tooltip: "Emergency Repairs"
   increaseScrapCapacity:
     name: "Increase Scrap Capacity"
-    tooltip: "Increases Scrap Capacity"
-  increaseMultiScrapCapacity:
-    name: "Increase Multi Scrap Capacity"
     tooltip: "Increases Scrap Capacity"
 quest:
   tutorialOne:

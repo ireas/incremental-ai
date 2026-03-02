@@ -4,21 +4,31 @@ import 'package:incremental_ai/engine/utility/has_update.dart';
 import 'package:incremental_ai/engine/utility/has_validation.dart';
 import 'package:incremental_ai/module/upgrade/model/upgrade/base/upgrade_model.dart';
 import 'package:incremental_ai/module/upgrade/model/upgrade/upgrade_type.dart';
-import 'package:incremental_ai/module/upgrade/model/upgrade/variant/scrap_capacity_upgrade.dart';
-import 'package:incremental_ai/module/upgrade/model/upgrade/variant/scrap_multi_capacity_upgrade.dart';
+import 'package:incremental_ai/module/upgrade/model/upgrade/variant/emergency_repairs_upgrade.dart';
+import 'package:incremental_ai/module/upgrade/model/upgrade/variant/increase_scrap_capacity_upgrade.dart';
 
 /// Repository for Upgrade module.
 class UpgradeRepository extends RepositoryArchetype with HasValidation, HasUpdate {
   /// Singleton instance.
   static UpgradeRepository get instance => GetIt.I<UpgradeRepository>();
 
+  /// Flag that determines whether this module has been unlocked.
+  bool _unlocked = false;
+
+  bool get unlocked => _unlocked;
+
+  set unlocked(bool value) {
+    _unlocked = value;
+    notifyListeners();
+  }
+
   /// All models mapped by their type.
   final Map<UpgradeType, UpgradeModel> _models = {};
 
   @override
   Future<void> initializeModels() async {
-    _models[UpgradeType.increaseScrapCapacity] = ScrapCapacityUpgrade();
-    _models[UpgradeType.increaseMultiScrapCapacity] = ScrapMultiCapacityUpgrade();
+    _models[UpgradeType.emergencyRepairs] = EmergencyRepairsUpgrade();
+    _models[UpgradeType.increaseScrapCapacity] = IncreaseScrapCapacityUpgrade();
   }
 
   @override
@@ -32,6 +42,9 @@ class UpgradeRepository extends RepositoryArchetype with HasValidation, HasUpdat
 
   @override
   void update(double deltaTime) {
+    if (!_unlocked) {
+      return;
+    }
     for (UpgradeModel model in _models.values) {
       model.update();
     }

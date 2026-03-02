@@ -64,7 +64,7 @@ abstract class UpgradeModel extends ChangeNotifier {
     }
 
     // check if all supply costs can be paid
-    for (SupplyAmountTuple cost in fetchCurrentSupplyCosts()) {
+    for (SupplyValueTuple cost in fetchCurrentSupplyCosts()) {
       // if any supplies are not sufficient, upgrade not purchasable
       if (!SupplyAmountActions.instance.hasSufficient(cost)) {
         _state = UpgradeState.unlockedButNotPurchasable;
@@ -78,7 +78,7 @@ abstract class UpgradeModel extends ChangeNotifier {
 
   /// Pays the current supply costs of upgrade, should be called when this upgrade is purchased.
   void _paySupplyCosts() {
-    for (SupplyAmountTuple cost in fetchCurrentSupplyCosts()) {
+    for (SupplyValueTuple cost in fetchCurrentSupplyCosts()) {
       SupplyAmountActions.instance.subtract(cost);
     }
   }
@@ -93,7 +93,7 @@ abstract class UpgradeModel extends ChangeNotifier {
   }
 
   /// Returns current supply costs for upgrade.
-  List<SupplyAmountTuple> fetchCurrentSupplyCosts();
+  List<SupplyValueTuple> fetchCurrentSupplyCosts();
 
   /// Effect that is triggered after upgrade purchase, determined per variant.
   void onPurchase();

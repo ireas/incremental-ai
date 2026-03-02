@@ -32,7 +32,7 @@ class UpgradeLabelActions extends ActionArchetype {
     return UpgradeRepository.instance
         .fetch(type)
         .fetchCurrentSupplyCosts()
-        .map((e) => "${e.amount} ${e.type.name}")
+        .map((e) => "${e.value} ${e.type.name}")
         .toList()
         .join(", ");
   }

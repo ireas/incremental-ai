@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:incremental_ai/module/layout/layout.dart';
 import 'package:incremental_ai/module/notification/widget/notification_overview.dart';
 import 'package:incremental_ai/module/quest/widget/quest_overview.dart';
-import 'package:incremental_ai/module/routine/widget/routine_buttons.dart';
+import 'package:incremental_ai/module/routine/widget/routine_overview.dart';
 import 'package:incremental_ai/module/supply/widget/supply_bars.dart';
 import 'package:incremental_ai/module/upgrade/widget/upgrade_overview.dart';
 
@@ -16,7 +16,7 @@ class GameScene extends StatelessWidget {
     return BaseLayout(
       header: Align(alignment: AlignmentGeometry.topCenter, child: QuestOverview()),
       left: SupplyBars(),
-      mainLeft: RoutineButtons(),
+      mainLeft: RoutineOverview(),
       mainRight: UpgradeOverview(),
       footer: NotificationOverview(),
     );
