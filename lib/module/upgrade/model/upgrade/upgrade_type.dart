@@ -1,2 +1,2 @@
 /// Complete set of all upgrade types, for each type exactly one model variant is defined.
-enum UpgradeType { emergencyRepairs, increaseScrapCapacity }
+enum UpgradeType { emergencyRepairs, increaseScrapCapacity, meaning }

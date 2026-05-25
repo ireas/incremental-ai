@@ -1,6 +1,6 @@
 # Incremental AI
 
-An incremental UI-based video game using [**Flutter**](https://flutter.dev/) as game engine and UI framework.
+An incremental UI-based video game using [**Flutter**](https://flutter.dev/) as game engine and UI framework. This project uses the [**Effective Dart Style**](https://dart.dev/effective-dart/style).
 
 _This project is mainly used to learn flutter and dart in a fun way while exploring a niche UI-focused game genre. It is not expected to be
 profitable or even complete. Instead, it should be a playing ground to train my skills in software architecture, frontend designing and a
@@ -57,6 +57,5 @@ Models can have any number of widgets.
 To simplify the development process, some flutter libraries where included. While I focus on learning and building my own tools, reinventing
 the wheel too much is not expedient.
 
-For service loading and state management, the project uses [**flutter_it**](https://flutter-it.dev/).
-
-For animations, the [**flutter_animate**](https://pub.dev/packages/flutter_animate) is used.
+* service loading and state management: [**flutter_it**](https://flutter-it.dev/)
+* animations: [**flutter_animate**](https://pub.dev/packages/flutter_animate)

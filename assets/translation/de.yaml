@@ -24,11 +24,17 @@ upgrade:
     tooltip: "Erhöht Schrott Kapazität"
 quest:
   tutorialOne:
-    name: "Sammel Schrott"
+    name: "Sammle Schrott"
   tutorialTwo:
-    name: "Sammel Mehr Schrott"
+    name: "Sammle Mehr Schrott"
+  tutorialFindMeaning:
+    name: "Finde Bedeutung"
 objective:
   collect_supply:
     label: "Sammle {current_value}: ({value}/{target_value})"
   reach_routine_level:
     label: "Erreiche {routine} Stufe: ({current_level}/{target_level})"
+  wait:
+    label: "Warte: ({current_time}s/{target_time}s)"
+  purchase_upgrade:
+    label: "Kaufe {upgrade}"

@@ -6,6 +6,7 @@ import 'package:incremental_ai/module/quest/model/quest/base/quest_model.dart';
 import 'package:incremental_ai/module/quest/model/quest/quest_type.dart';
 import 'package:incremental_ai/module/quest/model/quest/variants/tutorial_after_collect_scrap_quest.dart';
 import 'package:incremental_ai/module/quest/model/quest/variants/tutorial_collect_scrap_quest.dart';
+import 'package:incremental_ai/module/quest/model/quest/variants/tutorial_find_meaning.dart';
 
 /// Repository for the quest module.
 class QuestRepository extends RepositoryArchetype with HasValidation, HasUpdate {
@@ -19,6 +20,7 @@ class QuestRepository extends RepositoryArchetype with HasValidation, HasUpdate 
   Future<void> initializeModels() async {
     _models[QuestType.tutorialOne] = TutorialCollectScrapQuest();
     _models[QuestType.tutorialTwo] = TutorialCollectScrapAfterQuest();
+    _models[QuestType.tutorialFindMeaning] = TutorialFindMeaning();
   }
 
   @override

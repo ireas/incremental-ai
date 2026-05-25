@@ -6,6 +6,7 @@ import 'package:incremental_ai/module/upgrade/model/upgrade/base/upgrade_model.d
 import 'package:incremental_ai/module/upgrade/model/upgrade/upgrade_type.dart';
 import 'package:incremental_ai/module/upgrade/model/upgrade/variant/emergency_repairs_upgrade.dart';
 import 'package:incremental_ai/module/upgrade/model/upgrade/variant/increase_scrap_capacity_upgrade.dart';
+import 'package:incremental_ai/module/upgrade/model/upgrade/variant/meaning.dart';
 
 /// Repository for Upgrade module.
 class UpgradeRepository extends RepositoryArchetype with HasValidation, HasUpdate {
@@ -29,6 +30,7 @@ class UpgradeRepository extends RepositoryArchetype with HasValidation, HasUpdat
   Future<void> initializeModels() async {
     _models[UpgradeType.emergencyRepairs] = EmergencyRepairsUpgrade();
     _models[UpgradeType.increaseScrapCapacity] = IncreaseScrapCapacityUpgrade();
+    _models[UpgradeType.meaning] = MeaningUpgrade();
   }
 
   @override

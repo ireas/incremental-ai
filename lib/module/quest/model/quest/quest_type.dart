@@ -1,2 +1,2 @@
 /// Set of all quest types.
-enum QuestType { tutorialOne, tutorialTwo }
+enum QuestType { tutorialOne, tutorialTwo, tutorialFindMeaning }

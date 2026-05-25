@@ -18,8 +18,9 @@ abstract class ObjectiveModel extends ChangeNotifier {
 
   /// Updates the objective state and label and notifies listeners.
   /// First checks for completion. If objective is not completed, checks failing condition.
+  /// Here, [deltaTime] is the time since last update in seconds.
   /// If objective is not active (i.e. [_state] is completed or failed), update is skipped.
-  void update() {
+  void update(double deltaTime) {
     // skip update for non-active objectives
     if (_state != ObjectiveState.active) {
       return;

@@ -39,7 +39,7 @@ abstract class QuestModel extends ChangeNotifier {
 
     // update all objectives
     for (ObjectiveModel objective in objectives) {
-      objective.update();
+      objective.update(deltaTime);
     }
 
     // check completion

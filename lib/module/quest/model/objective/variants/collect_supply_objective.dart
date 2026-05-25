@@ -18,7 +18,10 @@ class CollectSupplyObjective extends ObjectiveModel {
 
   /// Constructor, sets [_rawLabel] and replaces final values.
   CollectSupplyObjective(this._targetSupply, this._targetValue) {
-    Map<String, String> replacements = {"supply": _targetSupply.name, "target_value": _targetValue.toString()};
+    Map<String, String> replacements = {
+      "supply": _targetSupply.name,
+      "target_value": _targetValue.toStringAsPrecision(2),
+    };
     _rawLabel = Translator.instance.translateAndReplace("$_sourceId.label", replacements);
   }
 
@@ -38,7 +41,8 @@ class CollectSupplyObjective extends ObjectiveModel {
   /// Replaces dynamic values in [_rawLabel].
   @override
   String buildLabel() {
-    Map<String, String> replacements = {"current_value": _currentValue.toString()};
+    // TODO: make this toStringAsPrecision a central service that is called everywhere for consistency
+    Map<String, String> replacements = {"current_value": _currentValue.toStringAsPrecision(2)};
     return Translator.instance.replace(_rawLabel, replacements);
   }
 }
